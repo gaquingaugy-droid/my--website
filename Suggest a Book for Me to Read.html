@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suggest a Book for Me to Read</title>
+<style>
+body {
+  margin: 0;
+  font-family: Garamond, serif;
+  background-color: #ffd8a8;
+  color: #440909;
+  line-height: 1.4; 
+}
+
+header {
+  background-color: #440909;
+  color: #ffcca0;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+}
+
+header p {
+  margin-top: 15px;
+  font-style: italic;
+}
+
+nav {
+  background-color: #d09c6e;
+  padding: 5px;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none; 
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin: 0 1rem;
+}
+
+nav a {
+  color: #360e0e;
+  text-decoration: none;
+  font-weight: bold; 
+  transition: color 0.4s;
+}
+
+nav a:hover {
+  color: #ad0606;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem 7rem; 
+  background-color: #fffaf3;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(68, 9, 9, 0.2);
+}
+
+h2 {
+  color: #7f0909;
+  border-bottom: 2px solid #ddae8a;
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* === CATEGORY BUTTONS === */
+.categories {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.categories h3 {
+  color: #7f0909;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.category-list a {
+  background-color: #d09c6e;
+  color: #440909;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: 2px solid #440909;
+}
+
+.category-list a:hover {
+  background-color: #440909;
+  color: #ffcca0;
+  transform: scale(1.05);
+}
+
+/* === FORM STYLING === */
+form {
+  background-color: #ffebd3;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(68, 9, 9, 0.2);
+  margin-top: 1.5rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: #440909;
+  margin-top: 15px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b57a57;
+  border-radius: 5px;
+  font-family: inherit;
+  background-color: #fffaf3;
+  margin-top: 5px;
+}
+
+textarea {
+  height: 80px;
+  resize: none;
+}
+
+input[type="submit"] {
+  background-color: #440909;
+  color: #ffcca0;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 5px;
+  margin-top: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  background-color: #6b1a1a;
+}
+
+small {
+  display: block;
+  color: #704b35;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #380e0e;
+  color: rgb(255, 176, 136);
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  border-top: 5px solid #72411d;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  main {
+    padding: 1rem 2rem;
+  }
+
+  .category-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .category-list a {
+    width: 80%;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FEEL FREE TO EXPLORE WHAT BOOK YOU WANT TO READ</h1>
+  <p>Helping you find the perfect book to read</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+  </ul>
+</nav>
+
+<main>
+  <h2>Suggest a Book for Me to Read</h2>
+  <p>
+    Our school library staff love to read... and love to talk about books... and helping everyone
+    find books to read that they will enjoy. So, if you are having trouble finding a book to read,
+    why not answer a few simple questions and let us suggest some books for you?
+  </p>
+
+  <form action="suggested e-books.html" method="get">
+    <label>YOUR COMPLETE NAME: *</label>
+    <input type="text" name="name" required>
+    <label>YOUR YEARL LEVEL: *</label>
+    <input type="text" name="year" required>
+    <label>WHAT IS A BOOK YOU RECENTLY READ THAT YOU LIKED? *</label>
+    <textarea name="liked" required></textarea>
+    <label>ANY OTHER INFORMATION YOU CAN GIVE US ABOUT WHAT YOU LIKE?</label>
+    <textarea name="extra"></textarea>
+
+    <small>This form is protected by Sorcerer’s Librarians, Google Privacy Policy and Terms of Service apply.</small>
+
+    <input type="submit" value="Submit"> 
+  </form>
+</main>
+
+<footer>
+  <p>© 2025 Tech Sorcerer’s Shelf Library</p>
+</footer>
+
+</body>
+</html>

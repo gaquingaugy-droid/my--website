@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SUGGESTED E-BOOKS | TECH SORCERER'S SHELF</title>
+<style>
+  :root{
+    --bg:#fce2c0;
+    --accent:#440909;
+    --muted:#7f0909;
+    --card:#ffebd3;
+    --panel:#fffaf3;
+    --accent-2:#d09c6e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Garamond, "Times New Roman", serif;
+    background:var(--bg);
+    color:var(--accent);
+    line-height:1.5;
+  }
+  header{
+    background:var(--accent);
+    color:#ffcca0;
+    padding:20px 12px;
+    text-align:center;
+  }
+  header h1{margin:0;font-size:1.4rem;letter-spacing:1px}
+  header p{margin:6px 0 0;font-style:italic;font-size:1rem}
+
+  nav{background:var(--accent-2);padding:10px;text-align:left}
+  nav .nav-wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  nav a{
+    color:var(--accent);
+    text-decoration:none;
+    display:inline-block;
+    margin-left:12px;
+    font-weight:700;
+    padding:6px 10px;
+    border-radius:6px;
+  }
+  nav a:hover{color:#ad0606;background:#fff3e6}
+
+  main{max-width:1100px;margin:24px auto;padding:18px}
+
+  .category{margin-bottom:36px}
+  .category h2{
+    color:var(--muted);
+    text-transform:uppercase;
+    margin:0 0 12px;
+    letter-spacing:1px;
+    border-bottom:3px solid #ddae8a;
+    padding-bottom:8px;
+  }
+
+  .books{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+    gap:16px;
+    align-items:start;
+  }
+
+  .book{
+    background:var(--card);
+    border:2px solid var(--accent);
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+    text-decoration:none;
+    color:var(--accent);
+    font-weight:700;
+    display:block;
+    transition:transform .22s ease .22s ease, color .22s ease;
+    min-height:84px;
+    box-shadow:0 4px 10px rgba(109, 42, 15, 0.562);
+  }
+  .book .title{display:block;margin-top:8px}
+  .book:hover{
+    transform:translateY(-6px) scale(1.02);
+    background:var(--accent);
+    color:#ffcca0;
+  }
+
+  .modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgb(117, 11, 11);
+    padding:20px;
+    z-index:999;
+    overflow:auto;
+  }
+  .modal:target{display:flex}
+  .modal-panel{
+    width:100%;
+    max-width:780px;
+    background:var(--panel);
+    border-radius:12px;
+    border:3px solid var(--muted);
+    padding:22px;
+    color:var(--accent);
+    text-align:left;
+    box-shadow:0 12px 30px rgba(128, 13, 13, 0.25);
+  }
+  .modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .modal-header h3{
+    margin:0;
+    color:var(--muted);
+    font-size:1.25rem;
+  }
+  .meta{font-size:0.92rem;margin-top:8px;color:#2f1a1a}
+  .story{margin-top:14px;white-space:normal}
+  .story p{margin:10px 0;text-align:justify}
+
+  .close{
+    display:inline-block;
+    background:var(--accent);
+    color:#ffcca0;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    font-weight:700;
+    margin-top:14px;
+  }
+  .close:hover{background:#6b1a1a}
+
+  footer{
+    background:#380e0e;color:rgb(255,176,136);text-align:center;padding:18px;margin-top:28px;
+    border-top:4px solid #72411d;
+  }
+
+  @media (max-width:640px){
+    nav .nav-wrap{padding:0 10px}
+    .modal-panel{padding:16px}
+  }
+
+  a:focus{outline:3px solid #ffd7b6;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HI WANDERER THIS IS OUR SUGGESTED E-BOOKS</h1>
+  <p>Tap a title to view full description.</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <div class="nav-wrap">
+    <a href="index.html">HOME</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="category" id="fantasy">
+    <h2>Fantasy</h2>
+    <div class="books">
+      <a class="book" href="#f-1"><span class="title">The Dragon's Secret</span></a>
+      <a class="book" href="#f-2"><span class="title">Kingdom of Mist</span></a>
+      <a class="book" href="#f-3"><span class="title">Moonlight & Myths</span></a>
+      <a class="book" href="#f-4"><span class="title">The Thornwood Pact</span></a>
+      <a class="book" href="#f-5"><span class="title">Singing Stones</span></a>
+    </div>
+  </section>
+
+  <section class="category" id="love">
+    <h2>Love Story</h2>
+    <div class="books">
+      <a class="book" href="#l-1"><span class="title">Whispers of the Heart</span></a>
+      <a class="book" href="#l-2"><span class="title">Autumn Letters</span></a>
+      <a class="book" href="#l-3"><span class="title">Across the Lanterns</span></a>
+      <a class="book" href="#l-4"><span class="title">Second Chance Café</span></a>
+      <a class="book" href="#l-5"><span class="title">Notes in the Margin</span></a>
+    </div>
+  </section>
+
+  <section class="category" id="learn">
+    <h2>Learn Language</h2>
+    <div class="books">
+      <a class="book" href="#la-1"><span class="title">Mastering English Grammar</span></a>
+      <a class="book" href="#la-2"><span class="title">Speak Japanese Today!</span></a>
+      <a class="book" href="#la-3"><span class="title">Spanish for Everyday Life</span></a>
+      <a class="book" href="#la-4"><span class="title">Essentials of Mandarin</span></a>
+      <a class="book" href="#la-5"><span class="title">Conversation Starter: French</span></a>
+    </div>
+  </section>
+
+  <section class="category" id="comics">
+    <h2>Comics</h2>
+    <div class="books">
+      <a class="book" href="#c-1"><span class="title">Captain Bolt</span></a>
+      <a class="book" href="#c-2"><span class="title">Galaxy Patrol</span></a>
+      <a class="book" href="#c-3"><span class="title">Tiny Titans</span></a>
+      <a class="book" href="#c-4"><span class="title">Midnight Mechanic</span></a>
+      <a class="book" href="#c-5"><span class="title">Paper City Chronicles</span></a>
+    </div>
+  </section>
+
+  <section class="category" id="history">
+    <h2>History</h2>
+    <div class="books">
+      <a class="book" href="#h-1"><span class="title">Echoes of the Past</span></a>
+      <a class="book" href="#h-2"><span class="title">World at War</span></a>
+      <a class="book" href="#h-3"><span class="title">Rivers of Time</span></a>
+      <a class="book" href="#h-4"><span class="title">Empire's Shadow</span></a>
+      <a class="book" href="#h-5"><span class="title">The People's Archive</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="f-1" class="modal">
+  <div class="modal-panel" role="dialog" aria-labelledby="f1t">
+    <div class="modal-header"><h3 id="f1t">The Dragon's Secret</h3></div>
+    <div class="meta"><strong>Author:</strong> L. Greenwood &nbsp;|&nbsp; <strong>Year:</strong> 2018 &nbsp;|&nbsp; <strong>Publisher:</strong> Emberlight Books</div>
+    <div class="story">
+      <p>The village had always sung small songs about quiet things until the night the stone began to hum and everything ordinary tilted toward the extraordinary, and the child who found it carried a curiosity that opened doors no one remembered locking; at first it was simply a sound that felt like the inside of the moon, a gentle vibration beneath the palm, but as the weeks passed the hum answered storms and whispered names that stirred old maps and older promises, and neighbors who had not spoken in years stood in doorways to watch the light. The protagonist's learning curve is gentle yet relentless, moving from small chores to thorny choices, and the cast surrounding them are not mere helpers but souls with their own secret fears and fierce loyalties; together they cross fields, climb ruined steps, and read books in basements that smell of dust and honey. Along the way there are bargains to be understood, not broken; riddles that seem to punish impatience; and a sense that history has breath and mood and sometimes hunger. The narrative takes time to plant friendships and to show how courage is frequently a series of tiny acts rather than single grand gestures, and the stakes rise naturally as the story reveals the cost of keeping something ancient hidden. The tension between using the stone for revenge and keeping it safe is handled with a measured hand, and the discoveries are paired with losses that feel earned rather than dramatic for their own sake. There are scenes of pure wonder — meeting a dragon who remembers lullabies, watching seeds sprout into banners of color — balanced against quieter chapters about reading someone else's handwriting and learning to say sorry. The author makes room for humor in small, human moments, which keeps the book from feeling heavy even as it asks big questions about power and stewardship. As the climax approaches, alliances show their true faces and the community is forced to choose who they trust, and the resolution gives both relief and a suggestion of continuing life beyond the pages. It closes with a sense of repair and humility, reminding readers that the real magic often lives in listening and tending, and that secrets reveal themselves to those who are prepared to carry them responsibly, which is the book's lasting, gentle lesson.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="f-2" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Kingdom of Mist</h3></div>
+    <div class="meta"><strong>Author:</strong> A. Reyson &nbsp;|&nbsp; <strong>Year:</strong> 2020 &nbsp;|&nbsp; <strong>Publisher:</strong> Silver Quill Press</div>
+    <div class="story">
+      <p>When the mist refused to lift the people began to remember their names and the songs that belonged to their river, and the exiled prince returned not with a sword but with questions that unsettled long-shelved histories, and as he walked narrow streets stitched with cobblestone and gossip he discovered that memory could be both a map and a weapon; the book follows his quiet piecing together of what was forgotten, from stories carved into door frames to lullabies sung by grandmothers at dusk. Along the way allies emerge in unexpected places — a fisher with a map burned at the edges, a librarian who keeps lists of lost words, a child who remembers a name that opens a locked chest — and through these connections the prince begins to understand that reclaiming a kingdom is not only about reclaiming land but about restoring the language people use to speak of themselves. The narrative moves with a melancholy pace that allows small details to bloom, and the prose celebrates the restorative power of listening, the way a community heals when people tell true stories again. Conflicts arrive gently but insistently, testing whether the prince will use knowledge for dominion or for repair, and the moral choices are complex because every action affects livelihoods and loyalties. There are vivid scenes of towns waking, of markets that change tone when the mist lifts, and of rituals that must be performed anew to bind people together. Themes of grief, regret, and careful leadership weave through the plot, and the book resists easy heroics in favor of showing the slow accretion of trust. At the close, the mist proves less like an antagonist and more like a mirror that asks who the kingdom wants to be; and the prince, having learned humility from listening and loss, makes decisions that favor healing over vengeance, leaving an ending that feels both earned and quietly hopeful.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="f-3" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Moonlight & Myths</h3></div>
+    <div class="meta"><strong>Author:</strong> S. Albright &nbsp;|&nbsp; <strong>Year:</strong> 2016 &nbsp;|&nbsp; <strong>Publisher:</strong> Nightingale Press</div>
+    <div class="story">
+      <p>In the coastal town where the horizon keeps secrets the storyteller and the skeptic begin as foil and slowly become comrades in curiosity, and the book unspools in scenes of moonlit coves, peeled paint, and streets that remember the footprints of many generations, and every meeting with a relic or an elder adds a stitch to a larger tapestry; what starts as playful wonderish turns toward a feeling that myth itself is a kind of memory-keeping that saves people from forgetting who they were. The characters search for proofs and meaning, encountering artifacts that sing with faint histories and people who speak in half-sentences about things they cannot entirely name, and these encounters build a narrative about the human need to create stories that explain loss and insist on hope. The prose attends to sensory detail — salt on the skin, the creak of a ferry, a moth trapped in a lantern — and these small things animate the emotional landscape of the book, making the wonder feel lived rather than contrived. Conflicts are intimate: a secret that might comfort or destroy, a choice between revealing pain and protecting others, a temptation to exploit a story for gain. The author balances wonder with realism, showing how communities enforce norms around truth and memory, and the relationships that form are rooted in shared care rather than instant romance or facile heroics. As the narrative gathers, the reader sees how myths are passed, altered, and sometimes reclaimed for good, and the reveal in the closing chapters is less a twist than a recognition of what the town has always known but refused to say. The ending returns to the lighthouse, to the storyteller with new respect for the past and the skeptic with a keen sense of humility, offering an emotional closure that honors both grief and the small, steady acts that keep people together.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="f-4" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>The Thornwood Pact</h3></div>
+    <div class="meta"><strong>Author:</strong> R. Vale &nbsp;|&nbsp; <strong>Year:</strong> 2014 &nbsp;|&nbsp; <strong>Publisher:</strong> Briar & Co.</div>
+    <div class="story">
+      <p>The pact that bound village and forest was older than memory and more complicated than the simple bargains people told at festivals, and when a child begins to ask why their family honors a thorn-cut oath the story accelerates into questions about fairness, duty, and who gets to speak for the past; the book insists that traditions are rarely neutral and often contain hidden harms that need careful unraveling. As secrets emerge—buried letters, faded promises, and a ledger that lists favors taken—the protagonists travel into bramble and law, learning that breaking a pact responsibly can be more demanding than keeping a harmful peace. The narrative spends time with community rituals and the everyday work of mending, showing that repair is practical as well as moral, and it complicates villains and heroes by giving each plausible motives and small moments of tenderness. Characters face choices that will change futures and must reckon with ancestors' mistakes while trying not to become their own oppressors, and the book excels at showing how courage is communal rather than solitary. There are fierce debates and quieter reconciliations, small triumphs like reopening a shuttered bakery and deeper victories like creating new ways to share power, and the prose is careful to let consequences land, not vanish. Ultimately the pact is transformed, not simply destroyed, and the ending honors plural needs and the ugly, beautiful difficulty of changing systems that have lived for generations, leaving readers with a sense that justice requires patience, creativity, and stubborn love.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="f-5" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Singing Stones</h3></div>
+    <div class="meta"><strong>Author:</strong> E. Marlowe &nbsp;|&nbsp; <strong>Year:</strong> 2019 &nbsp;|&nbsp; <strong>Publisher:</strong> Aurora Editions</div>
+    <div class="story">
+      <p>They said the stones sang at dawn, and the travelers believed the rumor not because of cheap hope but because music had a way of drawing people into truth, and that belief sent them over peaks and down into valleys where the echo of old songs changed how strangers saw one another; the book is at once an adventure and a meditation on listening, and it treats landscape as an active character that teaches patience and humility. The group that forms—two siblings, a cartographer, an exhausted scholar, and a stranger with a quiet laugh—finds that the stones' melody demands care rather than conquest, and their progress is governed as much by moral decisions as by navigation. The narrative luxuriates in description: dawns carved in color, wind that moves like thoughtful hands, and the small domestic scenes that make people lovable and human. There are moments of peril—slippery paths, a storm that nearly costs the group a life—and times of revelation when a stone's song unlocks a memory that mends a family rift. Through these episodes the characters are changed not by trophies but by the work of attunement, learning to hear the needs of land and neighbor alike, and the prose honors the slow work of becoming kinder. When the journey concludes the travelers return bearing new stories and new capacities for care, and the final pages suggest that reverence, like song, is most powerful when shared rather than hoarded, leaving a calm but profound sense of renewal.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="l-1" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Whispers of the Heart</h3></div>
+    <div class="meta"><strong>Author:</strong> M. Evans &nbsp;|&nbsp; <strong>Year:</strong> 2017 &nbsp;|&nbsp; <strong>Publisher:</strong> Rosewood Romance</div>
+    <div class="story">
+      <p>They met again after years of separate small tragedies and quiet triumphs, and the town remembered them both as children, which made their new conversations ripple with the ache of shared history; this book traces how intimacy can grow from patient attention rather than instantaneous fireworks, and how forgiving old selves can be an act of love. The characters are drawn with warmth: one carries a habit of making lists to cope with anxiety, the other holds an awkward charm and a fierce willingness to apologize, and together they relearn what it means to be seen. The narrative lingers on meals shared in dim kitchens, a letter tucked in a book, and the embarrassment of re-learning each other's moods, all of which feel honest and recognizable. Family complications and friends' opinions provide friction, but the novel treats those pressures as real constraints rather than mere obstacles to tidy up. There are moments of humor—awkward reunions, missed signals—and moments of tenderness that come from small acts like bringing soup on a rainy day. The prose balances quiet domestic detail with the emotional stakes of repairing trust, and the arc moves steadily toward a resolution that values work and commitment. By the close the couple have not been made perfect but have built a new covenant of mutual care that feels earned, leaving readers with a hopeful and grounded sense of what love can look like when it is practiced daily.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="l-2" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Autumn Letters</h3></div>
+    <div class="meta"><strong>Author:</strong> J. Tan &nbsp;|&nbsp; <strong>Year:</strong> 2019 &nbsp;|&nbsp; <strong>Publisher:</strong> Maple House</div>
+    <div class="story">
+      <p>After a partner's death the protagonist receives letters that arrive like footsteps, each one offering a fragment of a life they thought they knew, and reading them becomes a process of piecing together both grief and gratitude; the book explores how memory can be a companion and a map for the living. The letters lead to places the protagonist had not visited in years—cafés that smell of cardamom, the bench by a river where a promise was once spoken—and each visit reveals both tenderness and pain. Along the way the narrative introduces characters who helped shape the late partner's life, and these encounters widen the lens from private mourning to communal remembrance. Tension arises because some letters open wounds while others heal, and the protagonist must decide which stories to hold and which to let rest. The writing is careful and compassionate, offering scenes full of sensory detail and honest emotion rather than mawkishness, and the arc moves toward a place where remembering is an act of chosen love. In the end closure is not a single moment but a series of quiet choices to keep living while carrying what is loved forward, and the conclusion is both consoling and true to the messy business of human hearts.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="l-3" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Across the Lanterns</h3></div>
+    <div class="meta"><strong>Author:</strong> C. Hsu &nbsp;|&nbsp; <strong>Year:</strong> 2013 &nbsp;|&nbsp; <strong>Publisher:</strong> Lantern Press</div>
+    <div class="story">
+      <p>The lantern festival is where everything small brightens, and two strangers who share a lantern begin a story that unwinds across seasons, and the book delights in ritual, scent, seasonality, and the slow accrual of intimacy; it shows that romance can grow in the seams of life rather than erupt like a storm. Their courtship is textured with missteps and the slow learning of boundaries, and the novel resists tidy resolutions in favor of showing the daily work of being reliable and brave for one another. Family pressures and past hurts complicate meetings and letters, but the protagonists' careful attention to each other's needs creates a deep seam of trust. Scenes of community—stalls selling tea, a neighbor reminding someone to wear a coat—become metaphors for the small kindnesses that build a life, and the prose has a quiet lyricism that suits the festival setting. The book also explores the courage required to reveal one's vulnerability, and the characters grow by letting themselves be known imperfection and all. The ending does not erase scars but shows how shared light can offer navigation, leaving readers warm and certain that love can be patient, practical, and bright as a lantern in the dark.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="l-4" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Second Chance Café</h3></div>
+    <div class="meta"><strong>Author:</strong> R. Morales &nbsp;|&nbsp; <strong>Year:</strong> 2021 &nbsp;|&nbsp; <strong>Publisher:</strong> Common Table Press</div>
+    <div class="story">
+      <p>The café reopens under a new name and an old recipe for resilience, and the owner, who carries regrets and a stubborn hope, turns the space into a place where second chances are not slogans but practices; the book is a rich mosaic of community life and the small decisions that heal. Patrons come with quiet backstories—a retired teacher who has never learned to ask for help, a young mother juggling two jobs, a teenager who is learning to trust—and the café becomes the setting where stories intersect and repair begins. Romance grows in the margins rather than headline fashion, with gestures like offering a place to study or bringing a pastry for a bad day, and the relationships are built on acts of service as much as affection. The novel balances humor and poignancy, and its real strength is in showing how ordinary work, repeated kindly and well, rebuilds lives after rupture. By the final chapters the café has become a beacon that demonstrates how generosity, grit, and consistency can change outcomes for a neighborhood, and the ending leaves readers with the comfortable conviction that hope can be brewed into a cup and shared around a table.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="l-5" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Notes in the Margin</h3></div>
+    <div class="meta"><strong>Author:</strong> N. Alvarez &nbsp;|&nbsp; <strong>Year:</strong> 2015 &nbsp;|&nbsp; <strong>Publisher:</strong> Margins & Co.</div>
+    <div class="story">
+      <p>Marginalia becomes romance in this tender tale where two readers trade comments, jokes, and confessions in the margins of library books and discover a companionship that grows deep before they ever meet, and the book celebrates written words as a safe place for intimacy; the slow courtship is a joy because it trusts readers to feel the weight and whimsy of small acts. Each annotation reveals personality—wry humor, thoughtful queries, soft admonitions—and the correspondence becomes a form of intimacy that teaches bravery and the value of patience. The plot is structurally simple but emotionally rich, tracking seasons of reading and the accumulation of trust, and the scenes where they finally meet are quietly electric because they inherit months of sincere attention. Themes of anonymity, curiosity, and the courage to show up in person are treated with care, and the novel recognizes that vulnerability can be both risky and beautiful. The ending doesn't erase fear but shows how presence and honesty can transform anonymous scribbles into a shared life, leaving readers with a sense of gentle satisfaction and an appreciation for the small art of paying attention.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="la-1" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Mastering English Grammar</h3></div>
+    <div class="meta"><strong>Author:</strong> P. Roberts &nbsp;|&nbsp; <strong>Year:</strong> 2015 &nbsp;|&nbsp; <strong>Publisher:</strong> Global Learners Press</div>
+    <div class="story">
+      <p>This practical guide opens by arguing that grammar matters because it helps people shape meaning clearly and kindly, and then it walks readers through patterns and pitfalls using examples that feel like everyday writing rather than abstract rules, and the result is a book that demystifies structure through patient explanation. Chapters move from parts of speech to sentence rhythm, punctuation, and the art of revision, and each section gives short exercises that feel useful rather than punitive; the approach privileges clarity of expression and writing that respects readers. The author anticipates common confusions with empathy and addresses them with memorable rules of thumb, and there are many short practice prompts that invite learners to write about real things they care about. The tone is encouraging without being condescending, and the pedagogical design helps readers notice patterns they would otherwise miss. The manual includes annotated examples of student writing and shows practical edits that improve tone and meaning, and it points toward resources for continued practice. By the end readers feel more capable to draft and revise with confidence, and the book's final advice on daily habits and small revision rituals is a gentle challenge to keep practicing and improving over time.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="la-2" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Speak Japanese Today!</h3></div>
+    <div class="meta"><strong>Author:</strong> R. Nakamura &nbsp;|&nbsp; <strong>Year:</strong> 2022 &nbsp;|&nbsp; <strong>Publisher:</strong> Sakura Publications</div>
+    <div class="story">
+      <p>This beginner-friendly handbook emphasizes immediate, useful phrases for travel and everyday interactions and frames language learning as a practice of small, consistent steps rather than sudden mastery, and it offers pronunciation guides, cultural tips, and short dialogs that learners can try right away. Lessons focus on greetings, ordering food, asking directions, and polite tokens—areas where learners typically want confidence first—and each dialog is paired with notes on formality, register, and common follow-ups. The tone is practical and kind, acknowledging that mistakes are part of learning while providing clear correction tips that are easy to remember. The author includes short memory aids and mini-challenges to encourage daily practice, and cultural notes help avoid faux pas while deepening curiosity. There are also quick pointers on how to use media—music, shows, and podcasts—to build listening skills, and the book points to affordable resources and study routines for the next stages. The conclusion reframes language study as a relationship with a new set of sounds and friends, urging learners to seek conversation partners and to prioritize communication over perfection so that progress becomes joyful and sustainable.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="la-3" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Spanish for Everyday Life</h3></div>
+    <div class="meta"><strong>Author:</strong> M. Garcia &nbsp;|&nbsp; <strong>Year:</strong> 2018 &nbsp;|&nbsp; <strong>Publisher:</strong> Cultura Press</div>
+    <div class="story">
+      <p>This guide teaches the vocabulary and phrases you'll need for market visits, greetings, and social niceties while embedding cultural notes about regional variation and respectful interaction, and it favors practice through role-play dialogs and short listening exercises so learners build confidence quickly. The chapters are short and practical, focusing on real-life transactions like buying produce, asking for help, and making small talk, and each unit closes with a short challenge to try the phrases in real contexts. The book's approachable style demystifies pronunciation and presents grammar in service of communication rather than as an obstacle, and helpful tips for faux pas and polite forms prevent common mistakes. There are also suggestions for inexpensive practice options—language exchanges, community classes, and media consumption—that make steady progress affordable and fun. By the final units readers are encouraged to take small risks with conversation, and the book frames mistakes as data for learning, which keeps motivation high and progress steady.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="la-4" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Essentials of Mandarin</h3></div>
+    <div class="meta"><strong>Author:</strong> L. Chen &nbsp;|&nbsp; <strong>Year:</strong> 2017 &nbsp;|&nbsp; <strong>Publisher:</strong> Jade Bridge Books</div>
+    <div class="story">
+      <p>Mandarin can feel intimidating at first because of tones and characters, but this primer simplifies the task by prioritizing oral fluency and introducing characters gradually, pairing sound with meaning so learners don't feel overwhelmed, and it gives daily practices that yield steady gains. The book begins with tones and simple phrases, and then layers in reading and common characters, showing how comprehension grows from repeated exposure rather than rote memorization. Dialogs are realistic—buying groceries, greeting elders, asking for directions—and cultural notes explain polite forms and common courtesies that make interactions smoother. The exercises are short, often just a few lines, and encourage shadowing and repetition; audio resources are recommended for accurate pronunciation. The approach respects adult learners' time constraints and emphasizes habit formation, suggesting five-to-ten minute daily routines that produce measurable improvement over weeks and months. The overall tone is encouraging, practical, and respectful of the language's complexity, and learners who follow the book's routines will likely reach a level of basic conversational competence and feel ready to pursue more advanced study.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="la-5" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Conversation Starter: French</h3></div>
+    <div class="meta"><strong>Author:</strong> S. Dupont &nbsp;|&nbsp; <strong>Year:</strong> 2020 &nbsp;|&nbsp; <strong>Publisher:</strong> Rue des Livres</div>
+    <div class="story">
+      <p>This pocket guide focuses on short, high-frequency phrases for greetings, shopping, and polite conversation and highlights pronunciation tricks that make speakers understood even when vocabulary is limited, and it frames learning as a social project so readers feel comfortable using simple sentences immediately. The book pairs vocabulary with brief cultural notes—how to accept compliments, when to use formal address, and small customs that signal respect—and suggests practice routines that can be done while commuting or waiting in line. There are sample dialogs for common scenarios, plus mini-challenges that nudge learners to speak with strangers in low-stakes ways, and the tone is encouraging rather than perfectionist. The book's brevity is an asset: it launches learners into communicative practice fast while pointing to resources for both grammar and immersive listening as next steps. Readers are urged to use media and local conversation partners to expand exposure, and the final sections offer simple maintenance plans so gains endure after the first burst of learning energy has faded.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="c-1" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Captain Bolt</h3></div>
+    <div class="meta"><strong>Author:</strong> T. Cruz &nbsp;|&nbsp; <strong>Year:</strong> 2021 &nbsp;|&nbsp; <strong>Publisher:</strong> Flash Comics</div>
+    <div class="story">
+      <p>Captain Bolt is a kinetic, beautifully paced graphic adventure about speed and responsibility, and the comic uses fast panels and tight dialogue to explore what it costs to move faster than those around you: relationships fray, consequences arrive, and moral choices are compressed into heartbeats. The hero's speed is both fun—spectacular rescues and dazzling set pieces—and fraught, because outrunning a problem rarely solves the underlying need for connection, and the book treats this tension with surprising depth. Side characters are well-drawn and often outshine expected tropes, giving the story a human center that contrasts with its high-octane action. The art is crisp and clever, using motion lines and deliberate silence to make emotional beats land, and the pacing balances spectacle with quieter scenes that let character growth breathe. Conflicts are immediate but not shallow, and the pages carry a curiosity about what it means to be heroic when heroism asks for sacrifice and empathy. The conclusion wraps action with a moral that favors stewardship over showy triumph, making the comic appealing to readers who appreciate both excitement and heart.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="c-2" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Galaxy Patrol</h3></div>
+    <div class="meta"><strong>Author:</strong> K. Miles &nbsp;|&nbsp; <strong>Year:</strong> 2016 &nbsp;|&nbsp; <strong>Publisher:</strong> Starwave Studio</div>
+    <div class="story">
+      <p>Galaxy Patrol is a rollicking ensemble space comic that mixes humor with genuine emotional stakes, and its episodic missions reveal each crewmember's backstory while the overarching conspiracy simmers, giving readers both satisfying one-shots and a steadily unfolding mystery. The art captures vastness and intimacy with equal skill: wide shots of starfields juxtaposed with cramped, claustrophobic corridors where tension and tenderness flourish. Dialog is witty but never flippant, and the characters' bonds come to feel like family—tested, reparative, hilarious—so that the stakes of their battles become personal rather than merely plot-driven. The series balances spectacle with quieter vignettes in which crew members prepare meals, argue about songs, or read letters from home, grounding the cosmic action in human concerns. The series' themes of loyalty, sacrifice, and hope give the finale emotional heft, and the art reserves space for quiet moments that let grief and joy breathe. Fans of character-driven sci-fi with a strong visual voice will find the series rewarding because it trusts both the reader's heart and their appetite for adventure.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="c-3" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Tiny Titans</h3></div>
+    <div class="meta"><strong>Author:</strong> J. Rivera &nbsp;|&nbsp; <strong>Year:</strong> 2012 &nbsp;|&nbsp; <strong>Publisher:</strong> Little Hero Press</div>
+    <div class="story">
+      <p>Tiny Titans is exactly what it promises: small heroes with enormous hearts, and its short, bright episodes celebrate courage and friendship in a style perfect for younger readers and nostalgic adults alike. The comic's visual language is exuberant and clear, making it accessible for newly independent readers while providing clever jokes and emotional notes that older readers appreciate. Episodes are structured to reward curiosity, with problems solved through creativity, teamwork, and kindness rather than brute force, and this consistent ethic gives the series a wholesome energy. The characters are delightful—brave, flawed, and frequently ridiculous in the best way—and their victories feel earned because they grow through trial and error. Teachers and parents can recommend this as both entertaining and edifying, because it models problem-solving and empathy without moralizing, instead letting readers discover lessons through story. The final panels usually land on a cozy note, reinforcing the series' core message that everyone has value regardless of size.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="c-4" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Midnight Mechanic</h3></div>
+    <div class="meta"><strong>Author:</strong> P. Kwan &nbsp;|&nbsp; <strong>Year:</strong> 2018 &nbsp;|&nbsp; <strong>Publisher:</strong> Gearshift Comics</div>
+    <div class="story">
+      <p>Midnight Mechanic mixes noir sensibility with clever engineering plots, putting a fixer at the center of mysteries solved with wrenches and cunning rather than guns, and the result is a comic that celebrates the dignity of craft and the ethics of repair. The mechanic's workshop is a character in itself—full of humming engines, found parts, and the smells of oil and citrus—and the visual world is atmospheric, rich with neon and rain-slick streets. Plots often pivot on small insights—a loose wire, a pattern in soot—that the protagonist reads like clues, and the comic rewards attention to detail as much as action. Themes of community and solidarity run through the issues, as the mechanic chooses whom to help and learns the costs of boundaries in a dangerous city. The writing is sharp and often wry, and the art lends emotional weight to scenes of quiet repair and sudden heroism. The ending of its arc leans into redemption rather than revenge, which makes this one a satisfying read for those who like their heroism practical and humane.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="c-5" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Paper City Chronicles</h3></div>
+    <div class="meta"><strong>Author:</strong> L. Finch &nbsp;|&nbsp; <strong>Year:</strong> 2023 &nbsp;|&nbsp; <strong>Publisher:</strong> Folded Press</div>
+    <div class="story">
+      <p>Paper City Chronicles unfolds in a delightfully crafted world where buildings and streets are made of paper and imagination holds literal power, and the series is a love letter to makers, artists, and those who believe skill can transform the ordinary into something magical; the art plays with texture and fold in ways few comics attempt. Stories center on creators who shape their neighborhoods through craft and collaboration, and the series gently argues that creativity is a communal good worth defending from greed and neglect. The narrative is episodic but threaded with themes of preservation, artistry, and the social value of making things by hand, and the visual inventiveness keeps every volume surprising. Characters are quirky and charming—sheet-folders, bookbinders, paper-dancers—and their small daily acts of care create a social fabric that the plot must protect. Conflicts arise when outside interests would replace delicate craft with cold efficiency, and the community must rally to keep meaning in their hands. The conclusion celebrates adaptive resilience, showing how a city made of fragile materials can nevertheless hold durable values if people take care of one another and their shared stories.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="h-1" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Echoes of the Past</h3></div>
+    <div class="meta"><strong>Author:</strong> H. Carter &nbsp;|&nbsp; <strong>Year:</strong> 2014 &nbsp;|&nbsp; <strong>Publisher:</strong> Ancient Pages Press</div>
+    <div class="story">
+      <p>Echoes of the Past is a sweeping narrative that seeks to connect ancient choices to modern consequences, and the book succeeds by balancing scholarly research with human stories that make history feel immediate rather than distant; it shows how traditions, technologies, and tragedies echo forward in surprising ways. Case studies range from ruined temples to contested marketplaces, and the author weaves archaeological evidence with oral histories to give voice to people rarely centered in grand narratives. The prose is engaging and avoids academic dryness, choosing instead to emphasize continuity and the lessons that long timelines can teach about resilience, error, and adaptation. Readers encounter artisans, envoys, and ordinary families whose small decisions ripple across generations, and the book's moral is that knowing the past helps guide present choices. The final chapters ask hard questions about stewardship of cultural heritage and the ethical responsibilities of historians, urging a humility that resists easy conclusions. It is an ambitious book, humane in spirit, and it leaves readers with a deeper sense of how the past pulses beneath daily life.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="h-2" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>World at War</h3></div>
+    <div class="meta"><strong>Author:</strong> E. Daniels &nbsp;|&nbsp; <strong>Year:</strong> 2011 &nbsp;|&nbsp; <strong>Publisher:</strong> Heritage Books</div>
+    <div class="story">
+      <p>World at War presents conflict through letters, diaries, and eyewitness accounts that foreground the human cost of geopolitical decisions, and by centering ordinary voices the book makes readers feel the urgency of remembering and reconciling; it resists grand strategic abstraction in favor of lived experience. Chapters move between front-line reports, nurses' journals, and factory-floor recollections, showing how war reorganizes societies and daily life in ways that outlast official treaties. The narrative is empathetic and carefully sourced, and it privileges testimony that complicates simple heroic narratives by showing regret, resilience, and moral ambiguity. The author also explores the work of rebuilding—physical infrastructure and civic trust—and how memory practices like monuments and education shape collective futures. The conclusion urges readers to pair remembrance with action aimed at preventing future violence, and it emphasizes the fragile work of reconciliation that follows the ceasefire lines on maps.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="h-3" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Rivers of Time</h3></div>
+    <div class="meta"><strong>Author:</strong> A. Singh &nbsp;|&nbsp; <strong>Year:</strong> 2012 &nbsp;|&nbsp; <strong>Publisher:</strong> Meridian Press</div>
+    <div class="story">
+      <p>Rivers of Time uses waterways as a lens to examine how trade, migration, and environment shaped civilizations, and the author offers vivid case studies that link ecological patterns to political and cultural developments, making a persuasive case for seeing geography as history's stage. From silted deltas to bustling ports, the book shows how human systems adapt to and are constrained by water, and how the stewardship (or mismanagement) of rivers can spell prosperity or decline. The prose balances technical detail with narrative storytelling, making complex interactions between climate, agriculture, and economy readable and engaging. Important themes include resource competition, the rise of urban centers, and the cultural exchanges that rivers enabled, and the book makes clear that environmental challenges seen in the past offer lessons for our present moment. The conclusion asks readers to think about long-term consequences of policy and practice, urging responsible management of shared resources for the sake of future generations.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="h-4" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Empire's Shadow</h3></div>
+    <div class="meta"><strong>Author:</strong> D. Okoye &nbsp;|&nbsp; <strong>Year:</strong> 2010 &nbsp;|&nbsp; <strong>Publisher:</strong> Crossroads Academic</div>
+    <div class="story">
+      <p>Empire's Shadow traces how administrative systems, languages, and borders born from imperial rule continue to shape modern societies, and the book mixes archival research with contemporary interviews to reveal continuity and disruption across time. The author does not simplify: instead she shows how policies crafted for domination created institutions that outlived empires and sometimes entrenched inequalities that policymakers now struggle to undo. Chapters examine legal frameworks, education systems, and economic patterns and show how seemingly technical choices have ethical repercussions for citizenship and identity. The tone is analytical but never detached, and the book calls for historically-informed policy approaches that reckon with painful legacies rather than ignore them. Ultimately it is a call for historical literacy as a prerequisite for fair governance and thoughtful reparative action.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<div id="h-5" class="modal">
+  <div class="modal-panel">
+    <div class="modal-header"><h3>The People's Archive</h3></div>
+    <div class="meta"><strong>Author:</strong> S. O'Neill &nbsp;|&nbsp; <strong>Year:</strong> 2018 &nbsp;|&nbsp; <strong>Publisher:</strong> Common Threads</div>
+    <div class="story">
+      <p>The People's Archive celebrates personal documents—letters, recipes, school notebooks—as crucial sources that reveal lives official records often overlook, and by curating such materials the book constructs an inclusive history that honors everyday wisdom and resilience. Contributions are paired with commentary that helps readers interpret the social and emotional contexts of small records, and the work models accessible archival practice for communities that want to preserve their own stories. The tone is invitational: readers are encouraged to collect and reflect on their family papers, and the examples provided show how ordinary artifacts can deepen our understanding of broader historical forces. The book's case studies are moving and concrete, and they illustrate how archives built from everyday documents can strengthen community bonds and provide counter-narratives to dominant histories. The conclusion urges civic engagement with memory projects and suggests practical steps for readers to start their own community archives, making the book both a scholarly and a pragmatic resource.</p>
+    </div>
+    <a class="close" href="#">Close</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 TECH SORCERER'S SHELF</p>
+</footer>
+
+</body>
+</html>

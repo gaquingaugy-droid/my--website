@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPDATES</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Garamond, serif;
+    background-color: #ffd8a8;
+    color: #440909;
+    line-height: 1.4;
+  }
+
+  header {
+    background-color: #440909;
+    color: #ffcca0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+  }
+
+  header p {
+    margin-top: 15px;
+    font-style: italic;
+  }
+
+  nav {
+    background-color: #d09c6e;
+    padding: 5px;
+    text-align: center;
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  nav li {
+    display: inline-block;
+    margin: 0 1rem;
+  }
+
+  nav a {
+    color: #360e0e;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.4s;
+  }
+
+  nav a:hover {
+    color: #ad0606;
+  }
+
+  main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 2rem;
+  }
+
+  .slider {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(80, 12, 12, 0.3);
+    margin-bottom: 40px;
+  }
+
+  .slides {
+    display: flex;
+    width: 500%;
+    transition: transform 0.8s ease;
+  }
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  .slide {
+    width: 20%;
+    flex-shrink: 0;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+
+  .nav-manual {
+    position: absolute;
+    width: 100%;
+    bottom: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .manual-btn {
+    border: 2px solid #fff;
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:  0.4s;
+  }
+
+  .manual-btn:hover {
+    background: #fff;
+  }
+
+  #radio1:checked ~ .first { transform: translateX(0); }
+  #radio2:checked ~ .first { transform: translateX(-20%); }
+  #radio3:checked ~ .first { transform: translateX(-40%); }
+  #radio4:checked ~ .first { transform: translateX(-60%); }
+  #radio5:checked ~ .first { transform: translateX(-80%); }
+
+  .updates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .update {
+    background-color: #fff1e1;
+    border-left: 5px solid #7f0909;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(100, 20, 20, 0.1);
+  }
+
+  .update h3 {
+    margin-top: 0;
+    color: #7f0909;
+  }
+
+  .update p {
+    margin-bottom: 10px;
+  }
+
+  /* Join box */
+  .join-box {
+    background-color: #ffe8d1;
+    border: 2px solid #7f0909;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 40px;
+  }
+
+  .join-box label {
+    font-weight: bold;
+  }
+
+  footer {
+    background-color: #380e0e;
+    color: rgb(255, 176, 136);
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    border-top: 5px solid #72411d;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LIBRARY NEWS & UPDATES</h1>
+  <p>Stay up-to-date with what’s happening in our library!</p>
+</header>
+
+<nav>
+    <a href="index.html" class="back-home">←</a>
+  </nav>
+
+<main>
+
+  <div class="slider">
+    <input type="radio" name="radio-btn" id="radio1" checked>
+    <input type="radio" name="radio-btn" id="radio2">
+    <input type="radio" name="radio-btn" id="radio3">
+    <input type="radio" name="radio-btn" id="radio4">
+    <input type="radio" name="radio-btn" id="radio5">
+
+    <div class="slides first">
+      <div class="slide">
+        <img src="Images/Story.png" alt="Library Event">
+      </div>
+      <div class="slide">
+        <img src="Images/New mini.png" alt="New Furnitures">
+      </div>
+      <div class="slide">
+        <img src="Images/New Book.png" alt="New Acquisitions">
+      </div>
+      <div class="slide">
+        <img src="Images/Cultural.png" alt="Cultural Week">
+      </div>
+      <div class="slide">
+        <img src="Images/Trivia.png" alt="Fridays Trivia">
+      </div>
+    </div>
+
+    <div class="nav-manual">
+      <label for="radio1" class="manual-btn"></label>
+      <label for="radio2" class="manual-btn"></label>
+      <label for="radio3" class="manual-btn"></label>
+      <label for="radio4" class="manual-btn"></label>
+      <label for="radio5" class="manual-btn"></label>
+    </div>
+  </div>
+
+  <h2>Latest Updates</h2>
+
+  <div class="updates">
+    <div class="update">
+      <h3>✨ Stories Under the Lantern Light</h3>
+      <p>Join our storytelling event under the glowing garden lanterns this November! Open mic for poetry, tales, and acoustic performances.</p>
+    </div>
+
+    <div class="update">
+      <h3>🪑 New Mini Furnitures</h3>
+      <p>New cozy beanbags, mini tables, and soft lighting await you in our redesigned reading area!</p>
+    </div>
+
+    <div class="update">
+      <h3>📚 New Book Acquisitions</h3>
+      <p>Fresh titles across Science, Philosophy, and World Literature are now available in our New Arrivals section.</p>
+    </div>
+
+    <div class="update">
+      <h3>⚙️ Website Update Notice ⚠️</h3>
+      <p>Our library website will be under maintenance tomorrow for about <strong>5 hours</strong>. It may show errors or be unavailable during this time. Please check back after the update! 🔔</p>
+    </div>
+
+    <div class="update">
+      <h3>🎭 Cultural Week: “Books & Beyond”</h3>
+      <p>Celebrate the diversity of literature and art this coming month with workshops, live performances, and a pop-up book fair inside the library courtyard.</p>
+    </div>
+
+    <div class="update">
+      <h3>💡 Library Trivia Fridays</h3>
+      <p>Join us every Friday afternoon for an exciting trivia challenge! Test your knowledge of books, authors, and world facts. Winners receive special bookmarks and library tokens.</p>
+    </div>
+  </div>
+</section>
+
+    <div class="join-box">
+      <label><input type="checkbox"> I would like to join the upcoming library events!</label>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 2025 THE SORCERER'S SHELF | “Where knowledge meets creativity.”</p>
+</footer>
+
+</body>
+</html>

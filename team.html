@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABOUT US</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Garamond, serif;
+      background-color: #ffd8a8;
+      color: #440909;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #440909;
+      color: #ffcca0;
+      text-align: center;
+      padding: 20px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    nav {
+      background-color: #d09c6e;
+      padding: 5px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #360e0e;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.4s;
+      font-size: 1.2rem;
+    }
+
+    nav a:hover {
+      color: #7f0909;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      color: #7f0909;
+      border-bottom: 2px solid #ddae8a;
+      padding-bottom: 0.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .member {
+      background-color: #fffaf3;
+      border-radius: 15px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .member:hover {
+      transform: translateY(-5px);
+    }
+
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 3px solid #ddae8a;
+    }
+
+    .member h3 {
+      margin: 8px 0 4px;
+      color: #5c1c1c;
+      font-size: 1.1em;
+    }
+
+    .member p {
+      margin: 0;
+      font-size: 0.95em;
+    }
+
+    footer {
+      background-color: #380e0e;
+      color: rgb(255, 176, 136);
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 5px solid #72411d;
+    }
+
+    .ask-librarian {
+      background-color: #fffaf3;
+      border: 2px solid #d09c6e;
+      border-radius: 10px;
+      padding: 2rem 3rem;
+      margin: 2rem auto;
+      max-width: 800px;
+      box-shadow: 0 0 10px rgba(68, 9, 9, 0.2);
+    }
+
+    .ask-librarian h2 {
+      color: #7f0909;
+      text-align: center;
+      border-bottom: 2px solid #d09c6e;
+      padding-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ask-librarian .intro {
+      color: #440909;
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ask-form label {
+      display: block;
+      font-weight: bold;
+      color: #440909;
+      margin-top: 15px;
+    }
+
+    .ask-form input[type="text"],
+    .ask-form input[type="email"],
+    .ask-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b57a57;
+      border-radius: 5px;
+      font-family: inherit;
+      background-color: #fffaf3;
+      margin-top: 5px;
+    }
+
+    .ask-form textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .ask-form input[type="submit"] {
+      background-color: #440909;
+      color: #ffcca0;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 5px;
+      margin-top: 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .ask-form input[type="submit"]:hover {
+      background-color: #6b1a1a;
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #popup:target {
+      display: flex;
+    }
+
+    .popup-box {
+      background-color: #fffaf3;
+      border: 2px solid #d09c6e;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(68, 9, 9, 0.3);
+      max-width: 400px;
+    }
+
+    .popup-box h3 {
+      color: #7f0909;
+      margin-bottom: 1rem;
+    }
+
+    .popup-box a {
+      display: inline-block;
+      background-color: #440909;
+      color: #ffcca0;
+      text-decoration: none;
+      padding: 10px 25px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+
+    .popup-box a:hover {
+      background-color: #6b1a1a;
+    }
+
+    @media (max-width: 768px) {
+      .ask-librarian {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>LIBRARY ADMINISTRATION AND TEAM MEMBERS</h1>
+    <p>Meet the minds behind our Online Digital Library</p>
+  </header>
+
+  <nav>
+    <a href="index.html" title="Go Home">← Home</a>
+  </nav>
+
+  <main>
+
+    <section>
+      <h2>Administration</h2>
+      <div class="team">
+        <div class="member"><img src="Images/Dr. Leizel R. Gaquing.jpeg"><h3>Dr. Leizel R. Gaquing</h3><p><strong>Director of Digital Library Services</strong></p><p>Oversees strategy, innovation, and operations.</p></div>
+        <div class="member"><img src="Images/Clein.jpg"><h3>Mr. Clein Mcleish</h3><p><strong>Assistant Director for Digital Operations</strong></p><p>Manages systems, collections, and user services.</p></div>
+        <div class="member"><img src="Images/Sofyi.jpeg"><h3>Ms. Sofyi C. Gocuw</h3><p><strong>Digital Content Manager</strong></p><p>Coordinates e-resources and archives.</p></div>
+      </div>
+    </section>
+
+
+    <section>
+      <h2>Digital Collections and Research</h2>
+      <div class="team">
+        <div class="member"><img src="Images/Rst.png"><h3>Ms. Rst Moe</h3><p><strong>Digital Collections Librarian</strong></p><p>Manages e-books and journals.</p></div>
+        <div class="member"><img src="Images/Tzea.webp"><h3>Ms. Tzea Konzue</h3><p><strong>Research Support Specialist</strong></p><p>Provides research help and training.</p></div>
+        <div class="member"><img src="Images/Jaja.avif"><h3>Dr. Jaja L. Querio</h3><p><strong>Metadata Librarian</strong></p><p>Improves organization of materials.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technology and Systems</h2>
+      <div class="team">
+        <div class="member"><img src="Images/Ruperto.jpg"><h3>Mr. Ruperto Villarubia</h3><p><strong>Systems Librarian</strong></p><p>Maintains digital platforms.</p></div>
+        <div class="member"><img src="Images/Agust.png"><h3>Ms. Agust Lome</h3><p><strong>Web Services Coordinator</strong></p><p>Develops and updates the website.</p></div>
+        <div class="member"><img src="Images/Xaern.webp"><h3>Mr. Xaern Marquel</h3><p><strong>Digital Preservation Specialist</strong></p><p>Ensures long-term access to content.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Support Assistance</h2>
+      <div class="team">
+        <div class="member"><img src="Images/libee.jpg"><h3>Ms. Libee Februela</h3><p><strong>Virtual Services Librarian</strong></p><p>Provides live chat and user support.</p></div>
+        <div class="member"><img src="Images/Ceon.jpg"><h3>Mr. Cenon Remular</h3><p><strong>Digital Access Assistant</strong></p><p>Handles account management issues.</p></div>
+        <div class="member"><img src="Images/Felipa.jpg"><h3>Ms. Felipa Nemaria</h3><p><strong>Online Learning Liaison</strong></p><p>Links library with e-learning.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Outreach and Engagement</h2>
+      <div class="team">
+        <div class="member"><img src="Images/Alexia.jpg"><h3>Ms. Alexia Conde</h3><p><strong>Online Outreach Coordinator</strong></p><p>Promotes digital literacy and events.</p></div>
+        <div class="member"><img src="Images/jansen.webp"><h3>Mr. Jansen Banquil</h3><p><strong>Communications Officer</strong></p><p>Manages announcements and media.</p></div>
+      </div>
+    </section>
+
+    <section class="ask-librarian">
+      <h2>Ask the Librarian for Help</h2>
+      <p class="intro">Need help finding a book or using our digital shelves? Fill out the form below — our librarians will get back to you soon! 📧</p>
+
+      <form class="ask-form" action="#popup" method="get">
+        <label>Your Name *</label>
+        <input type="text" name="name" required>
+
+        <label>Your Email *</label>
+        <input type="email" name="email" required>
+
+        <label>Your Year Level</label>
+        <input type="text" name="year">
+
+        <label>How can we help you today? *</label>
+        <textarea name="message" required></textarea>
+
+        <input type="submit" value="Send Message">
+      </form>
+    </section>
+  </main>
+
+  <div id="popup">
+    <div class="popup-box">
+      <h3>✅ Message Sent!</h3>
+      <p>Thank you for reaching out.<br>Please check your Gmail for a reply soon. Stay updated!</p>
+      <a href="index.html">OK</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Online Digital Library | All Rights Reserved
+  </footer>
+</body>
+</html>

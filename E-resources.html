@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ONLINE PUBLIC ACCESS CATALOG</title>
+<style>
+/* ===== Base Styles ===== */
+body {
+  margin: 0;
+  font-family: Garamond, serif;
+  background-color: #ffd8a8;
+  color: #440909;
+  line-height: 1.4;
+  padding-bottom: 70px;
+}
+
+/* ===== Header ===== */
+header {
+  background-color: #440909;
+  color: #ffcca0;
+  text-align: center;
+  padding: 25px 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* ===== Back Button ===== */
+nav {
+  position: fixed;
+  top: 10px;
+  left: 20px;
+  z-index: 1100;
+}
+nav a {
+  text-decoration: none;
+  color: #ffcca0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+nav a:hover { color: #ffebd3; }
+
+/* ===== Layout ===== */
+.container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 30px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 100px auto 40px;
+  padding: 0 20px;
+}
+
+/* ===== Sidebar ===== */
+aside {
+  background-color: #ffebd3;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(68, 9, 9, 0.2);
+  max-height: 80vh;
+  overflow-y: auto;
+  position: sticky;
+  top: 90px;
+}
+aside h2 {
+  color: #7f0909;
+  border-bottom: 2px solid #d09c6e;
+  text-align: center;
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+aside ul { list-style: none; padding: 0; margin: 0; }
+aside li {
+  background-color: #ffd2a8;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 0 6px rgba(68, 9, 9, 0.15);
+}
+
+/* ===== Main ===== */
+main { overflow-y: auto; margin-top: 1rem; }
+.category {
+  margin-bottom: 2rem;
+  background: #fff3ea;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(68, 9, 9, 0.15);
+  text-align: center;
+}
+.category h2 {
+  color: #7f0909;
+  border-bottom: 2px solid #ddae8a;
+  padding-bottom: 0.5rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.books {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* ===== Clickable Flip (NO JS) ===== */
+.book {
+  width: 160px;
+  height: 220px;
+  perspective: 1000px;
+  position: relative;
+}
+
+/* hide checkbox */
+.book input { display: none; }
+
+/* flippable section */
+.book .flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+/* flip on click */
+.book input:checked + .flip-card {
+  transform: rotateY(180deg);
+}
+
+/* faces */
+.book-front, .book-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(68, 9, 9, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffebd3;
+  cursor: pointer;
+}
+.book-front img {
+  width: 80%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.book-front h3 { margin: 5px 0 0; font-size: 1rem; }
+.book-back {
+  transform: rotateY(180deg);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #380e0e;
+  color: rgb(255, 176, 136);
+  text-align: center;
+  font-size: 0.5rem;
+  padding: 5px 0;
+  border-top: 4px solid #72411d;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* ===== Scrollbar ===== */
+aside::-webkit-scrollbar { width: 8px; }
+aside::-webkit-scrollbar-thumb {
+  background-color: #d09c6e;
+  border-radius: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr; }
+  aside { max-height: none; position: relative; }
+}
+</style>
+</head>
+
+<body>
+<header>ONLINE PUBLIC ACCESS CATALOG</header>
+<nav><a href="index.html" title="Back Home">←</a></nav>
+
+<div class="container">
+  <aside>
+    <h2>Not Available Books</h2>
+    <ul>
+      <li>1. Lost Codes — A. Norton (2010)</li>
+      <li>2. Logic Fails — M. Gray (2008)</li>
+      <li>3. Ancient Faiths — J. Collins (2002)</li>
+      <li>4. The Human Mind — S. Turing (2015)</li>
+      <li>5. Social Shifts — D. Kramer (2020)</li>
+      <li>6. Lost Tongues — R. Min (2001)</li>
+      <li>7. Quantum Chaos — V. Ramos (2019)</li>
+      <li>8. Engineering Lost — P. Chan (2007)</li>
+      <li>9. Forgotten Arts — K. Gomez (2012)</li>
+      <li>10. History Unwritten — T. Lane (2005)</li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- CATEGORY 1 -->
+    <div class="category">
+      <h2>Category 1: Computer Science, Information & General Works</h2>
+      <div class="books">
+        <label class="book">
+          <input type="checkbox">
+          <div class="flip-card">
+            <div class="book-front">
+              <img src="Images/ITC.png" alt="Book 1">
+              <h3>Introduction to Computing</h3>
+            </div>
+            <div class="book-back">
+              <p><strong>Author:</strong> J. Doe</p>
+              <p><strong>Year:</strong> 2019</p>
+              <p><strong>Publisher:</strong> TechWorld Press</p>
+            </div>
+          </div>
+        </label>
+
+        <label class="book">
+          <input type="checkbox">
+          <div class="flip-card">
+            <div class="book-front">
+              <img src="Images/Digital.png" alt="Book 2">
+              <h3>Digital World</h3>
+            </div>
+            <div class="book-back">
+              <p><strong>Author:</strong> A. Smith</p>
+              <p><strong>Year:</strong> 2021</p>
+              <p><strong>Publisher:</strong> InfoHouse</p>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 2 -->
+    <div class="category">
+      <h2>Category 2: Philosophy and Psychology</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/mind.png"><h3>Mind & Logic</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> P. Wells</p><p><strong>Year:</strong> 2018</p><p><strong>Publisher:</strong> DeepThink</p></div>
+        </div></label>
+
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Philosophy.png"><h3>Philosophy Basics</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> L. Perez</p><p><strong>Year:</strong> 2020</p><p><strong>Publisher:</strong> ThoughtHouse</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 3 -->
+    <div class="category">
+      <h2>Category 3: Religion</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Faith path.png"><h3>Faith Path</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> M. Cruz</p><p><strong>Year:</strong> 2015</p><p><strong>Publisher:</strong> SpiritWorks</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/World.png"><h3>World Beliefs</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> K. Tan</p><p><strong>Year:</strong> 2022</p><p><strong>Publisher:</strong> Harmony Press</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 4 -->
+    <div class="category">
+      <h2>Category 4: Social Sciences</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/human.png"><h3>Human Society</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> O. Chen</p><p><strong>Year:</strong> 2016</p><p><strong>Publisher:</strong> SocioPrint</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/global.png"><h3>Global Cultures</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> D. Lee</p><p><strong>Year:</strong> 2020</p><p><strong>Publisher:</strong> GlobeBooks</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 5 -->
+    <div class="category">
+      <h2>Category 5: Language</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/learn.png"><h3>Learn English</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> S. Rivera</p><p><strong>Year:</strong> 2014</p><p><strong>Publisher:</strong> LinguaPress</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/spanish.png"><h3>Spanish Basics</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> S. Munoz</p><p><strong>Year:</strong> 2017</p><p><strong>Publisher:</strong> WordWays</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 6 -->
+    <div class="category">
+      <h2>Category 6: Science</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/earth.png"><h3>Earth & Space</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> A. Vega</p><p><strong>Year:</strong> 2018</p><p><strong>Publisher:</strong> SkyLab</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/physics.png"><h3>Physics Made Easy</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> B. Tanaka</p><p><strong>Year:</strong> 2022</p><p><strong>Publisher:</strong> ScienceCore</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 7 -->
+    <div class="category">
+      <h2>Category 7: Technology</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/ai.png"><h3>AI Today</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> C. Park</p><p><strong>Year:</strong> 2023</p><p><strong>Publisher:</strong> FutureTech</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Future.png"><h3>Future Tech</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> V. Lewis</p><p><strong>Year:</strong> 2024</p><p><strong>Publisher:</strong> Innovate</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 8 -->
+    <div class="category">
+      <h2>Category 8: Art & Recreation</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/modern.png"><h3>Modern Art</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> R. King</p><p><strong>Year:</strong> 2013</p><p><strong>Publisher:</strong> ArtSpace</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Photography.png"><h3>Photography 101</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> J. Rivera</p><p><strong>Year:</strong> 2019</p><p><strong>Publisher:</strong> Capture Co.</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 9 -->
+    <div class="category">
+      <h2>Category 9: Literature</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Classic.png"><h3>Classic Tales</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> W. Scott</p><p><strong>Year:</strong> 2009</p><p><strong>Publisher:</strong> OldInk Press</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/poetry.png"><h3>Poetry Collection</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> E. Clark</p><p><strong>Year:</strong> 2016</p><p><strong>Publisher:</strong> VerseWorks</p></div>
+        </div></label>
+      </div>
+    </div>
+
+    <!-- CATEGORY 10 -->
+    <div class="category">
+      <h2>Category 10: History & Geography</h2>
+      <div class="books">
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/map.png"><h3>World Map</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> G. Stone</p><p><strong>Year:</strong> 2011</p><p><strong>Publisher:</strong> GeoPress</p></div>
+        </div></label>
+        <label class="book"><input type="checkbox"><div class="flip-card">
+          <div class="book-front"><img src="Images/Ancient.png"><h3>Ancient Times</h3></div>
+          <div class="book-back"><p><strong>Author:</strong> N. Carter</p><p><strong>Year:</strong> 2018</p><p><strong>Publisher:</strong> TimeLine</p></div>
+        </div></label>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>© 2025 Thank you wanderer for visiting!</footer>
+</body>
+</html>
